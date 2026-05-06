@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación de Boda · Pepi & Ginés</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #c9a96e;
+            --gold-light: #e0cd9f;
+            --gold-dark: #8b6f3a;
+            --cream: #fdf8f0;
+            --cream-dark: #f5ede0;
+            --text: #3a3226;
+            --text-light: #6b5e4f;
+            --white: #ffffff;
+            --rose: #e8c5c5;
+            --shadow-sm: 0 8px 25px rgba(0,0,0,0.06);
+            --shadow-md: 0 20px 50px rgba(0,0,0,0.1);
+            --shadow-lg: 0 30px 60px rgba(0,0,0,0.15);
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-20px);} }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(40px);} to{opacity:1;transform:translateY(0);} }
+        @keyframes pulse { 0%,100%{box-shadow:0 0 20px rgba(201,169,110,0.3);transform:scale(1);} 50%{box-shadow:0 0 40px rgba(201,169,110,0.7);transform:scale(1.05);} }
+        @keyframes sparkle { 0%,100%{opacity:0;transform:scale(0);} 20%{opacity:0.8;transform:scale(1);} 40%{opacity:0;transform:scale(0.5);} }
+        @keyframes confetti-fall { 0%{transform:translateY(-10vh) rotate(0deg);opacity:1;} 100%{transform:translateY(110vh) rotate(720deg);opacity:0;} }
+
+        .hero {
+            position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center;
+            background: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1400&q=80') center/cover no-repeat;
+            overflow:hidden;
+        }
+        .hero-overlay {
+            position:absolute; inset:0;
+            background: linear-gradient(135deg, rgba(253,248,240,0.75) 0%, rgba(245,237,224,0.55) 50%, rgba(239,224,204,0.7) 100%);
+            backdrop-filter: blur(4px); z-index:1;
+        }
+        .particles { position:absolute; inset:0; pointer-events:none; z-index:2; }
+        .particle { position:absolute; background:var(--gold); border-radius:50%; opacity:0; animation:sparkle 5s infinite; box-shadow:0 0 8px var(--gold-light); }
+        .hero-content { position:relative; z-index:3; animation:fadeUp 1.3s ease; text-align:center; }
+        .hero-frame {
+            background:rgba(255,255,255,0.45); backdrop-filter:blur(15px); border:2px solid rgba(201,169,110,0.4);
+            border-radius:40px; padding:3rem 5rem; text-align:center; box-shadow:var(--shadow-lg); position:relative;
+            display:inline-block; margin:0 auto;
+        }
+        .hero-subtitle { font-family:'Montserrat',sans-serif; font-size:1rem; letter-spacing:0.5em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:2rem; }
+        .hero-names { font-family:'Great Vibes',cursive; font-size:clamp(4rem,10vw,7rem); color:var(--text); line-height:1.1; text-shadow:0 5px 15px rgba(201,169,110,0.4); display:block; white-space:nowrap; }
+        .hero-date { font-family:'Montserrat',sans-serif; font-size:1.5rem; letter-spacing:0.4em; color:var(--text); margin-top:2rem; background:rgba(255,255,255,0.7); padding:0.6rem 3rem; border-radius:40px; border:1px solid var(--gold-light); display:inline-block; }
+        .hero-quote { font-style:italic; color:var(--gold-dark); margin-top:2rem; font-size:1.3rem; font-family:'Playfair Display',serif; }
+        .hero-decoration { position:absolute; inset:0; z-index:1; pointer-events:none; }
+        .hero-decoration svg { width:100%; height:100%; }
+
+        .scroll-arrow {
+            position:absolute; bottom:2rem; left:0; right:0; margin:0 auto; width:fit-content;
+            z-index:3; display:flex; flex-direction:column; align-items:center; gap:0.8rem;
+            cursor:pointer; animation:float 2s ease infinite; text-align:center;
+        }
+        .scroll-arrow span { font-family:'Montserrat',sans-serif; font-size:0.9rem; letter-spacing:0.3em; color:var(--gold-dark); font-weight:500; text-transform:uppercase; }
+        .scroll-arrow .circle {
+            width:48px; height:48px; border-radius:50%; border:2px solid var(--gold);
+            display:flex; align-items:center; justify-content:center; color:var(--gold); font-size:1.3rem;
+            animation:pulse 2s infinite; background:rgba(255,255,255,0.6); backdrop-filter:blur(5px);
+        }
+        .music-btn { position:absolute; top:25px; right:25px; background:white; border:none; width:50px; height:50px; border-radius:50%; font-size:1.4rem; cursor:pointer; z-index:10; box-shadow:var(--shadow-sm); color:var(--gold-dark); transition:var(--transition); }
+        .music-btn:hover { background:var(--gold); color:white; transform:scale(1.1); }
+
+        .section { padding:5rem 2rem; } .section-inner { max-width:1000px; margin:0 auto; text-align:center; }
+        .section-tag { font-family:'Montserrat',sans-serif; font-size:0.8rem; letter-spacing:0.45em; text-transform:uppercase; color:var(--gold-dark); margin-bottom:1.5rem; }
+        .section-title { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,3.5rem); margin-bottom:1rem; }
+        .section-subtitle { font-size:1.2rem; color:var(--text-light); font-weight:300; max-width:600px; margin:0 auto 2rem; font-style:italic; }
+        .divider { width:80px; height:2px; background:var(--gold); margin:2rem auto; position:relative; }
+        .divider::after { content:'✦'; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); background:var(--cream); padding:0 15px; color:var(--gold); font-size:0.8rem; }
+
+        .countdown-section { background:var(--white); } .countdown-grid { display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; max-width:600px; margin:2rem auto 0; }
+        .countdown-item { background:var(--cream); border-radius:16px; padding:1.5rem 1.2rem; min-width:90px; box-shadow:var(--shadow-sm); transition:var(--transition); }
+        .countdown-item:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+        .countdown-number { font-family:'Playfair Display',serif; font-size:2.8rem; font-weight:600; display:block; }
+        .countdown-label { font-family:'Montserrat',sans-serif; font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-light); margin-top:0.5rem; }
+
+        /* DETALLES CON ARCO DE MEDIA LUNA */
+        .details-section { background:var(--cream); } .details-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:2rem; margin-top:2rem; }
+        .detail-card { background:white; border-radius:24px; padding:1.5rem 1.8rem 2.5rem; box-shadow:var(--shadow-sm); transition:var(--transition); position:relative; overflow:hidden; }
+        .detail-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-md); }
+        .detail-image {
+            width:130px; height:130px; border-radius:50%; position:relative; margin:0 auto 1.5rem;
+            background: var(--cream-dark);
+        }
+        .detail-image img {
+            width:100%; height:100%; object-fit:cover; border-radius:50%; display:block;
+        }
+        .detail-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 4px solid var(--gold);
+            clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .detail-card h4 { font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:0.5rem; }
+        .detail-time { font-family:'Montserrat',sans-serif; font-size:1.8rem; font-weight:600; color:var(--gold-dark); margin:0.5rem 0; }
+        .detail-card p { font-size:0.95rem; color:var(--text-light); line-height:1.5; }
+
+        .map-section { background:var(--white); } .map-tabs { display:flex; justify-content:center; gap:1.5rem; margin-bottom:2rem; }
+        .map-tab { padding:0.8rem 2.5rem; background:var(--cream); border:2px solid var(--gold-light); border-radius:50px; cursor:pointer; font-family:'Montserrat',sans-serif; font-weight:500; letter-spacing:0.1em; transition:var(--transition); }
+        .map-tab.active { background:var(--gold); color:white; } .map-container { border-radius:24px; overflow:hidden; box-shadow:var(--shadow-md); } .map-container iframe { width:100%; height:450px; border:0; }
+
+        .spotify-section { background:var(--cream); } .spotify-container { border-radius:24px; overflow:hidden; box-shadow:var(--shadow-md); max-width:700px; margin:2rem auto; } .spotify-container iframe { width:100%; height:400px; border:0; } .btn-spotify { display:inline-block; padding:1rem 3rem; background:var(--gold); color:white; border-radius:50px; font-family:'Montserrat',sans-serif; font-weight:600; letter-spacing:0.1em; text-decoration:none; transition:var(--transition); } .btn-spotify:hover { background:var(--gold-dark); transform:translateY(-3px); }
+
+        .gallery-section { background:var(--white); } .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; max-width:1000px; margin:2rem auto 0; } @media (max-width:768px) { .gallery-grid { grid-template-columns:repeat(2,1fr); } } .gallery-item { aspect-ratio:1; border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); transition:var(--transition); } .gallery-item:hover { transform:scale(1.04); } .gallery-item img { width:100%; height:100%; object-fit:cover; }
+
+        .rsvp-section { position:relative; padding:7rem 2rem; background:url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1400&q=80') center/cover no-repeat; display:flex; align-items:center; justify-content:center; } .rsvp-overlay { position:absolute; inset:0; background:linear-gradient(135deg,rgba(253,248,240,0.9),rgba(245,237,224,0.8),rgba(239,224,204,0.85)); backdrop-filter:blur(4px); z-index:1; } .rsvp-card { position:relative; z-index:2; max-width:650px; width:100%; background:rgba(255,255,255,0.5); backdrop-filter:blur(25px); border-radius:50px; padding:4rem 3rem; box-shadow:0 40px 80px rgba(0,0,0,0.2); border:1px solid rgba(201,169,110,0.4); } .rsvp-title { font-family:'Great Vibes',cursive; font-size:clamp(3.5rem,8vw,5rem); color:var(--gold-dark); margin-bottom:0.5rem; } .rsvp-sub { font-family:'Montserrat',sans-serif; letter-spacing:0.3em; margin-bottom:3rem; } .rsvp-options { display:flex; gap:2rem; justify-content:center; margin-bottom:2rem; } .rsvp-btn { flex:1; min-width:180px; padding:1.6rem 2.5rem; border-radius:60px; font-family:'Montserrat',sans-serif; font-weight:600; letter-spacing:0.1em; cursor:pointer; border:2px solid var(--gold); background:white; color:var(--text); transition:all 0.4s; } .rsvp-btn:hover,.rsvp-btn.selected { background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:white; border-color:transparent; transform:translateY(-5px); } .mini-form { display:none; animation:fadeUp 0.5s; } .mini-form.active { display:block; } .form-group { margin-bottom:1.5rem; text-align:left; } .form-group label { font-family:'Montserrat',sans-serif; font-size:0.75rem; letter-spacing:0.2em; color:var(--text-light); } .form-group input,.form-group select,.form-group textarea { width:100%; padding:1rem 1.5rem; border:2px solid #e5dcd0; border-radius:18px; font-family:'Cormorant Garamond',serif; font-size:1.1rem; } .btn-confirm { width:100%; padding:1.3rem; background:linear-gradient(135deg,var(--gold),var(--gold-dark)); color:white; border:none; border-radius:18px; font-family:'Montserrat',sans-serif; font-weight:700; letter-spacing:0.3em; font-size:1rem; cursor:pointer; } .btn-confirm:hover { transform:translateY(-3px); }
+
+        .confetti { position:fixed; width:10px; height:10px; z-index:9999; pointer-events:none; animation: confetti-fall 2s ease-out forwards; }
+        .footer { background:var(--text); color:var(--cream); text-align:center; padding:3rem 2rem; font-family:'Montserrat',sans-serif; font-size:0.75rem; letter-spacing:0.2em; } .footer .heart { color:var(--rose); animation:pulse 1.5s infinite; } .footer .names { font-family:'Great Vibes',cursive; font-size:2.2rem; display:block; color:var(--gold-light); }
+        .reveal { opacity:0; transform:translateY(35px); transition:0.9s; } .reveal.visible { opacity:1; transform:translateY(0); }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-overlay"></div><div class="particles" id="particlesContainer"></div>
+        <div class="hero-decoration"><svg viewBox="0 0 1440 900"><g opacity="0.2"><circle cx="720" cy="400" r="100" stroke="var(--gold)" stroke-width="2.5" fill="none"/><circle cx="720" cy="400" r="110" stroke="var(--gold)" stroke-width="1" stroke-dasharray="6 6" fill="none"/><path d="M250 300 Q320 220 380 290 Q440 240 500 310" stroke="var(--gold-dark)" stroke-width="2" fill="none"/></g></svg></div>
+        <button class="music-btn" id="musicToggle" onclick="toggleMusic()">🎵</button>
+        <!-- CAMBIA ESTE SRC POR EL ENLACE DIRECTO QUE COPIaste DE FILEBIN -->
+        <audio id="bgMusic" loop preload="auto" src="https://filebin.net/q31phmswuaqz0tf5/Hasta%20mi%20final.mp3"></audio>
+        <div class="hero-content"><div class="hero-frame"><p class="hero-subtitle">Nos casamos</p><span class="hero-names">Pepi & Ginés</span><p class="hero-date">6 · NOVIEMBRE · 2027</p><p class="hero-quote">"Dos almas, un solo corazón"</p></div></div>
+        <div class="scroll-arrow" onclick="document.getElementById('countdown').scrollIntoView({behavior:'smooth'})"><span>Desliza para descubrir</span><div class="circle">▼</div></div>
+    </section>
+    <section class="countdown-section reveal" id="countdown"><div class="section-inner"><p class="section-tag">Cuenta regresiva</p><h2 class="section-title">El tiempo vuela</h2><div class="divider"></div><div class="countdown-grid"><div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Días</span></div><div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Horas</span></div><div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Minutos</span></div><div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Segundos</span></div></div></div></section>
+    <section class="section details-section reveal" id="detalles"><div class="section-inner"><p class="section-tag">Detalles del evento</p><h2 class="section-title">Acompáñanos</h2><p class="section-subtitle">Cada instante será inolvidable.</p><div class="divider"></div><div class="details-grid">
+        <div class="detail-card"><div class="detail-image"><img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=400&h=400&fit=crop" alt="Iglesia"></div><h4>Ceremonia</h4><div class="detail-time">17:00 h</div><p>Iglesia de Santa María<br>Calle Mayor, 1</p></div>
+        <div class="detail-card"><div class="detail-image"><img src="https://images.unsplash.com/photo-1478145046317-39f10e56b5e9?w=400&h=400&fit=crop" alt="Copas"></div><h4>Recepción</h4><div class="detail-time">18:30 h</div><p>Hacienda El Encanto<br>Km 12, Carretera a Valle Verde</p></div>
+        <div class="detail-card"><div class="detail-image"><img src="https://images.unsplash.com/photo-1555069519-127a6666fc4e?w=400&h=400&fit=crop" alt="Traje"></div><h4>Dress Code</h4><p><strong>Formal · Elegante</strong><br>Tonos pastel, tierra y dorados. Sin blanco.</p></div>
+        <div class="detail-card"><div class="detail-image"><img src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?w=400&h=400&fit=crop" alt="Regalo"></div><h4>Regalos</h4><p><strong>Lluvia de sobres</strong><br>Vuestra presencia es nuestro mejor regalo.</p></div>
+    </div></div></section>
+    <section class="map-section section reveal" id="mapa"><div class="section-inner"><p class="section-tag">Cómo llegar</p><h2 class="section-title">Ubicaciones</h2><div class="map-tabs"><div class="map-tab active" onclick="switchMap('ceremonia')">💒 Iglesia</div><div class="map-tab" onclick="switchMap('recepcion')">🥂 Banquete</div></div><div class="map-container"><iframe id="mapFrame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3035.602346256!2d-3.690432684603!3d40.415675679364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422911b1e0f20d%3A0xa16ff1cc65e97a83!2sCatedral%20de%20Santa%20Mar%C3%ADa%20la%20Real%20de%20la%20Almudena!5e0!3m2!1ses!2ses!4v1616000000000" allowfullscreen="" loading="lazy"></iframe></div></div></section>
+    <section class="spotify-section section reveal" id="musica"><div class="section-inner"><p class="section-tag">Música</p><h2 class="section-title">Playlist colaborativa</h2><p class="section-subtitle">Añade tus canciones favoritas.</p><div class="spotify-container"><iframe src="https://open.spotify.com/embed/playlist/0oHEmrgOFn9VgAT3m5jovO?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><a href="https://open.spotify.com/playlist/0oHEmrgOFn9VgAT3m5jovO" class="btn-spotify">🎧 Abrir en Spotify</a></div></section>
+    <section class="gallery-section reveal" id="galeria"><div class="section-inner"><p class="section-tag">Galería</p><h2 class="section-title">Nuestra historia</h2><p class="section-subtitle" style="font-style:normal;">"Dicen que el amor verdadero no se encuentra, se construye día a día con risas, sueños y abrazos. Nosotros ya empezamos."</p><div class="divider"></div><div class="gallery-grid"><div class="gallery-item"><img src="https://images.unsplash.com/photo-1515934751635-c381cbc9a59e?w=400&h=400&fit=crop" alt="Anillos"></div><div class="gallery-item"><img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=400&h=400&fit=crop" alt="Pareja"></div><div class="gallery-item"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=400&h=400&fit=crop" alt="Flores"></div><div class="gallery-item"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&h=400&fit=crop" alt="Decoración"></div></div></div></section>
+    <section class="rsvp-section reveal" id="rsvp"><div class="rsvp-overlay"></div><div class="section-inner" style="z-index:2;"><div class="rsvp-card"><h2 class="rsvp-title">¿Nos acompañas?</h2><p class="rsvp-sub">Confirma antes del 1 de noviembre</p><div class="rsvp-options"><div class="rsvp-btn" id="btnYes" onclick="selectOption('si')">✨ ¡Sí, voy!</div><div class="rsvp-btn" id="btnNo" onclick="selectOption('no')">💔 No puedo</div></div><div class="mini-form" id="miniForm"><div class="form-group"><label>Tu nombre</label><input type="text" id="guestName" placeholder="Nombre y apellido"></div><div class="form-group" id="acompanantesGroup" style="display:none;"><label>Acompañantes</label><select id="guestCount"><option value="0">Solo yo</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div><div class="form-group" id="alergiasGroup" style="display:none;"><label>Alergias / Restricciones</label><textarea id="guestAllergies" rows="2" placeholder="Ej. Sin gluten..."></textarea></div><button class="btn-confirm" onclick="sendConfirmation()">Confirmar asistencia ✨</button></div></div></div></section>
+    <footer class="footer"><span class="names">Pepi & Ginés</span><p>6 de Noviembre de 2027</p><p style="margin-top:0.8rem;">Hecho con <span class="heart">❤️</span> para celebrar el amor</p></footer>
+
+    <script>
+        // Partículas
+        (function(){const c=document.getElementById('particlesContainer');for(let i=0;i<60;i++){const p=document.createElement('div');p.classList.add('particle');p.style.width=p.style.height=(Math.random()*6+2)+'px';p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';p.style.animationDelay=Math.random()*6+'s';p.style.animationDuration=(Math.random()*5+4)+'s';if(Math.random()>0.7)p.style.background='var(--rose)';c.appendChild(p);}})();
+
+        // Cuenta regresiva
+        const weddingDate=new Date('2027-11-06T17:00:00-06:00');
+        function updateCountdown(){const diff=weddingDate - new Date();if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');return;}
+            document.getElementById('days').textContent=String(Math.floor(diff/(1000*60*60*24))).padStart(2,'0');
+            document.getElementById('hours').textContent=String(Math.floor((diff%(1000*60*60*24))/(1000*60*60))).padStart(2,'0');
+            document.getElementById('minutes').textContent=String(Math.floor((diff%(1000*60*60))/(1000*60))).padStart(2,'0');
+            document.getElementById('seconds').textContent=String(Math.floor((diff%(1000*60))/1000)).padStart(2,'0');}
+        setInterval(updateCountdown,1000);updateCountdown();
+
+        // Música
+        let musicPlaying=false;const bgMusic=document.getElementById('bgMusic');
+        window.toggleMusic=function(){if(musicPlaying){bgMusic.pause();document.getElementById('musicToggle').textContent='🎵';}else{bgMusic.play().catch(()=>{});document.getElementById('musicToggle').textContent='🎶';}musicPlaying=!musicPlaying;};
+
+        // Mapa
+        const mapUrls={ceremonia:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3035.602346256!2d-3.690432684603!3d40.415675679364!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422911b1e0f20d%3A0xa16ff1cc65e97a83!2sCatedral%20de%20Santa%20Mar%C3%ADa%20la%20Real%20de%20la%20Almudena!5e0!3m2!1ses!2ses!4v1616000000000',recepcion:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3036.00456789!2d-3.6800000!3d40.4200000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDI1JzEyLjAiTiAzwrA0MCc0OC4wIlc!5e0!3m2!1ses!2ses!4v1616000000000'};
+        window.switchMap=function(location){document.querySelectorAll('.map-tab').forEach(t=>t.classList.remove('active'));event.target.classList.add('active');document.getElementById('mapFrame').src=mapUrls[location];};
+
+        // RSVP + Google Sheets + WhatsApp + Correo
+        let currentAttendance=null;
+        window.selectOption=function(type){currentAttendance=type;document.getElementById('btnYes').classList.remove('selected');document.getElementById('btnNo').classList.remove('selected');
+            if(type==='si'){document.getElementById('btnYes').classList.add('selected');document.getElementById('acompanantesGroup').style.display='block';document.getElementById('alergiasGroup').style.display='block';}
+            else{document.getElementById('btnNo').classList.add('selected');document.getElementById('acompanantesGroup').style.display='none';document.getElementById('alergiasGroup').style.display='none';}
+            document.getElementById('miniForm').classList.add('active');document.getElementById('guestName').value='';document.getElementById('guestCount').value='0';document.getElementById('guestAllergies').value='';};
+
+        window.sendConfirmation=function(){const name=document.getElementById('guestName').value.trim();if(!name){alert('Escribe tu nombre');return;}
+            const asistencia=currentAttendance==='si'?'¡Sí, voy!':'No podré asistir';let guests='0',allergies='';
+            if(currentAttendance==='si'){guests=document.getElementById('guestCount').value;allergies=document.getElementById('guestAllergies').value.trim();}
+            let texto=`✅ *Confirmación*%0A👤 ${encodeURIComponent(name)}%0A📌 ${encodeURIComponent(asistencia)}`;
+            if(currentAttendance==='si'){texto+=`%0A👥 Acompañantes: ${guests}`;if(allergies)texto+=`%0A⚠️ Alergias: ${encodeURIComponent(allergies)}`;}
+            window.open(`https://wa.me/34608143557?text=${texto}`,'_blank');
+            fetch('https://formsubmit.co/ajax/glsis@outlok.es',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:name,asistencia:asistencia,acompanantes:guests,alergias:allergies||'Ninguna'})}).catch(()=>{});
+            fetch('https://script.google.com/macros/s/AKfycbwfRXLeANjKyUuxtQIeOUsDeuN2Zj7y6_lDr-4wXemz8uK_phf-_8qwh8OHgqI5hb2Y/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:name,asistencia:asistencia,acompanantes:currentAttendance==='si'?guests:'0',alergias:currentAttendance==='si'?(allergies||'Ninguna'):'No aplica'})}).catch(()=>{});
+            for(let i=0;i<40;i++){setTimeout(()=>{const confetti=document.createElement('div');confetti.className='confetti';confetti.style.left=Math.random()*100+'vw';confetti.style.top='-10px';confetti.style.background=['#c9a96e','#e8c5c5','#f5ede0','#e0cd9f'][Math.floor(Math.random()*4)];confetti.style.width=confetti.style.height=(Math.random()*10+5)+'px';document.body.appendChild(confetti);setTimeout(()=>confetti.remove(),3000);},i*30);}
+            document.getElementById('miniForm').classList.remove('active');alert('¡Gracias! WhatsApp abierto.');};
+
+        // Animaciones
+        const revealEls=document.querySelectorAll('.reveal');const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.2});revealEls.forEach(el=>observer.observe(el));
+    </script>
+</body>
+</html>
